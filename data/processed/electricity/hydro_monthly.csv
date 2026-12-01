@@ -317,8 +317,9 @@ period,category,value,unit
 2026-04,Run-of-river,1279,GWh
 2026-05,Run-of-river,1590,GWh
 2026-06,Run-of-river,1899,GWh
-2026-07,Run-of-river,1656,GWh
-2026-08,Run-of-river,1535,GWh
+2026-07,Run-of-river,1654,GWh
+2026-08,Run-of-river,1530,GWh
+2026-09,Run-of-river,1083,GWh
 2000-01,Storage plants,2004,GWh
 2000-02,Storage plants,1516,GWh
 2000-03,Storage plants,1463,GWh
@@ -638,7 +639,8 @@ period,category,value,unit
 2026-05,Storage plants,1720,GWh
 2026-06,Storage plants,1806,GWh
 2026-07,Storage plants,1303,GWh
-2026-08,Storage plants,1631,GWh
+2026-08,Storage plants,1630,GWh
+2026-09,Storage plants,1525,GWh
 2000-01,Storage pumps (consumption),72,GWh
 2000-02,Storage pumps (consumption),40,GWh
 2000-03,Storage pumps (consumption),44,GWh
@@ -959,3 +961,4 @@ period,category,value,unit
 2026-06,Storage pumps (consumption),694,GWh
 2026-07,Storage pumps (consumption),690,GWh
 2026-08,Storage pumps (consumption),628,GWh
+2026-09,Storage pumps (consumption),467,GWh

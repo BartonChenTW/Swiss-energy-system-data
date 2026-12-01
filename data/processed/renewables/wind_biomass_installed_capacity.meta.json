@@ -1,7 +1,7 @@
 {
   "dataset": "renewables/wind_biomass_installed_capacity",
   "processor": "pipeline.process.bfe_production_plants",
-  "generated": "2026-09-28T13:13:13+00:00",
+  "generated": "2026-12-01T23:28:56+00:00",
   "rows": 52,
   "years": [
     2000,
@@ -11,11 +11,11 @@
     {
       "file": "data/raw/bfe_production_plants/ch.bfe.elektrizitaetsproduktionsanlagen.zip",
       "url": "https://data.geo.admin.ch/ch.bfe.elektrizitaetsproduktionsanlagen/csv/2056/ch.bfe.elektrizitaetsproduktionsanlagen.zip",
-      "retrieved": "2026-09-28T12:27:04+00:00",
-      "last_modified": "Mon, 14 Sep 2026 11:42:19 GMT",
-      "sha256": "8f207b57a5df548a78c587ba1e6a732549b1b16525d9b07db2f2a1d63c1cb2c6",
-      "bytes": 19195387
+      "retrieved": "2026-12-01T23:27:14+00:00",
+      "last_modified": "Thu, 12 Nov 2026 16:25:05 GMT",
+      "sha256": "00132bd0ee0f4ce90a4961032f9d2a42245dd01f62570f728a60dfc573fbcc5f",
+      "bytes": 19480133
     }
   ],
-  "notes": "64 wind and 434 biomass plants in the register."
+  "notes": "66 wind and 440 biomass plants in the register."
 }
