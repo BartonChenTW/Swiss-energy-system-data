@@ -16,7 +16,7 @@ under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
 
 ### Electricity
 - [x] Process the registered Swissgrid sources (`bfe_swissgrid_production`, `bfe_swissgrid_consumption`) as winter and summer half-years.
-- [ ] Show the Swissgrid data monthly or daily (needs sub-annual data support, see *Site*).
+- [ ] Show the Swissgrid data monthly or daily (sub-annual charts are supported since 0.12.0).
 - [x] Total consumption, imports and exports (annual, from 1960).
 - [ ] Electricity consumption by sector.
 - [ ] Median household tariff and its components from ElCom (`elcom_tariffs`, planned; LINDAS SPARQL query like `foen_ghg_inventory`).
@@ -35,7 +35,7 @@ under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
 ### Renewables
 - [ ] Hydropower plants by type and capacity (SFOE WASTA statistics).
 - [x] Snow and glaciers for hydropower: GLAMOS glacier data, MeteoSwiss snow days, Wägital snow water equivalent.
-- [ ] Monthly snow depth or snow water equivalent through the winter (needs sub-annual support).
+- [ ] Monthly snow depth or snow water equivalent through the winter.
 - [ ] Ask GLAMOS whether the processed glacier series may be shown under the site's terms beyond non-commercial use (gap `glacier_data_licence`).
 
 ### Emissions
@@ -54,9 +54,10 @@ Identified in `catalog/sources.yml` with `status: planned`. Set `status: active`
 - [ ] `bfe_wasta`: hydropower plants by type and capacity (the *Renewables* item above).
 - [ ] `bfs_ghg_by_sector`: emissions by source group.
 - [ ] `bfs_population`: per-capita indicators.
+- [ ] `bfe_gas_flows`: daily gas flows into and out of Switzerland.
 
 ### Renewables (from the 2026-10-20 review)
-- [ ] Monthly solar potential of roofs and facades (in `bfe_solar_potential`; needs sub-annual support).
+- [ ] Monthly solar potential of roofs and facades (in `bfe_solar_potential`).
 - [ ] EPFL/ETH hourly PV potential profiles on EnviDat (CH-ALPV300, CH-RPV300; CC BY / CC BY-SA, NetCDF).
 - [ ] Pronovo quarter-hourly production by technology: ask Pronovo about the licence first.
 
@@ -101,6 +102,10 @@ Known gaps so far (ticked: on the gaps page):
 - [ ] **Every April:** the FOEN greenhouse gas inventory is published as a new LINDAS cube version. Update the version number in the `foen_ghg_inventory` query in `catalog/sources.yml`.
 - [ ] **New SFOE editions:** pubdb download ids change (e.g. `bfe_self_consumption_survey`, id 12429). Update the URL when a new edition appears.
 - [x] **Before 19 Oct 2026:** bump the actions in both workflows to their Node 24 releases (done 19 Oct 2026).
+- [ ] **Monthly update:** retry failed downloads in `pipeline/fetch.py` and name the source that failed. One failed download stops the whole run, as on 1 Nov 2026.
+- [ ] **Monthly update:** GitHub disables scheduled workflows in public repositories after 60 days without activity. Check that "Update data" is still enabled when `main` has been quiet for two months.
+- [ ] When merging a data update, compare the numbers written in the page text with the new data (e.g. PV plants, capacity and wind turbines in `docs/renewables.html`).
+- [ ] Date later expansions of PV and biomass plants correctly, using the power history in `PlantDetail.csv` of the plant register.
 - [ ] Check that both workflows still run on the new `ubuntu-latest` after the next push.
 - [ ] **Every April:** a new Wägital snow water equivalent version appears on Zenodo with a new record id and file name. Update `meteodat_waegital_swe` in `catalog/sources.yml` and `FILE` in its processor.
 - [ ] Run `python -m pipeline.check --links` now and then. Some sites (MDPI, National Grid, Mendeley) block scripts and answer 403 although the link works in a browser.

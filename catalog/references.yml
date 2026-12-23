@@ -98,12 +98,12 @@ references:
     title: Das Gebäudeprogramm – Jahresbericht 2025
     publisher: SFOE / EnDK
     year: 2026
-    url: https://www.dasgebaeudeprogramm.ch/media/filer_public/2d/a5/2da55c98-1412-4d44-8457-47ff6d0d893f/311105026002_bfe_jahresbericht_2025_de.pdf
+    url: https://www.dasgebaeudeprogramm.ch/meta/publikationen-und-fotos/jahresberichte
     themes: [buildings]
     language: de
     description: Narrative and tables behind the Building Programme datasets; the Excel table collection on the programme website reaches 2025.
     related_sources: [bfe_gebaeudeprogramm, bfe_gebaeudeprogramm_projects]
-    checked: 2026-09-28
+    checked: 2026-12-23
 
   - id: bafu_cantonal_buildings_report_2024
     type: report
@@ -249,11 +249,11 @@ references:
     type: website
     title: GEAK Statistik
     publisher: Verein GEAK/CECB
-    url: https://www.geak.ch/der-geak/statistik/
+    url: https://www.geak.ch/verein/statistik/
     themes: [buildings]
     language: de/fr/it
     description: National certificate counts (about 207,000 buildings certified; 20,971 new GEAK in 2025). Class distributions are published as images only, with no open microdata.
-    checked: 2026-09-28
+    checked: 2026-12-23
 
   - id: minergie_in_zahlen
     type: website
@@ -407,12 +407,12 @@ references:
     type: dashboard
     title: ich-tanke-strom.ch – public charging stations
     publisher: Swiss Federal Office of Energy (SFOE / BFE)
-    url: https://www.ich-tanke-strom.ch/kennzahlen
+    url: https://www.ich-tanke-strom.ch/
     themes: [mobility]
     language: de/fr/it
-    description: Live map and key figures of public EV charging stations, the source of the charging chart on the Mobility page.
+    description: Live map of public EV charging stations (opens on map.geo.admin.ch). The separate key figures page is no longer online; the monthly key figures behind the charging chart on the Mobility page are open data.
     related_sources: [bfe_charging_infrastructure]
-    checked: 2026-09-29
+    checked: 2026-12-23
 
   - id: roadmap_elektromobilitaet
     type: website
@@ -843,14 +843,14 @@ references:
     title: "Hydro-CH2018: Effects of climate change on Swiss water bodies (synthesis report)"
     publisher: Federal Office for the Environment (FOEN), National Centre for Climate Services (NCCS)
     year: 2021
-    url: https://www.nccs.admin.ch/nccs/en/home/klimawandel-und-auswirkungen/schweizer-hydroszenarien/synthesebericht.html
+    url: https://www.bafu.admin.ch/de/gewaesser-im-klimawandel
     themes: [renewables, scenarios]
     language: de/fr/it/en
     description: >-
       The official hydrological scenarios for Switzerland: annual water availability changes little by 2100, but
       runoff shifts from summer to winter as snow and glaciers shrink, with consequences for hydropower.
       Report and brochure as PDF.
-    checked: 2026-10-22
+    checked: 2026-12-23
 
   - id: sonnenfassade
     type: tool

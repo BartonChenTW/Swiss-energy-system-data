@@ -90,7 +90,7 @@ docs/               the website (plain HTML + Chart.js, no build step)
 
 ## Current datasets
 
-64 datasets from 28 sources; the full list with descriptions is in `catalog/datasets.yml`.
+70 datasets from 34 sources; the full list with descriptions is in `catalog/datasets.yml`.
 
 | Page | Datasets | Main sources |
 |---|---|---|
@@ -106,6 +106,8 @@ docs/               the website (plain HTML + Chart.js, no build step)
 | Buildings: performance | kWh/m² and kg CO2/m² of the stock; modelled CO2 class per building; Geneva measured IDC; Lucerne GEAK classes; Minergie by canton | FOEN, cantonal reporting, Geneva OCEN, Lucerne, SFOE/Minergie |
 | Buildings: retrofit | Subsidised heating replacements (old/new system), insulated area, payouts, ongoing savings; residential investment new vs Umbau | Das Gebäudeprogramm (SFOE/EnDK), FSO |
 | Buildings: life-cycle | Embodied GHG of structural and insulation materials | KBOB/ecobau/IPB v9.0 |
+| Scenarios | Solar, wind and net imports in 2050 in nine models under one net-zero scenario | SWEET CROSS v2022-09 |
+| Security of supply | Mandatory fuel stocks; oil stock changes; monthly gas net imports; gas storage levels in the EU and neighbouring countries; map of gas storage sites | FONES, SFOE oil balance and energy dashboard, GIE AGSI+ |
 
 The Buildings page also maps the inputs of [CESAR-P](https://github.com/uesl-empa/cesar-p-core)
 to their open counterparts and lists what is not openly available.

@@ -7,6 +7,21 @@ whether the data is enough to train a foundation model for the building domain.
 
 Open work is in [TODO.md](TODO.md). Site releases are in [CHANGELOG.md](CHANGELOG.md).
 
+## 2026-12-23
+
+### Done
+- Health check: `pipeline.check` passes and the site builds (70 datasets, 34 active sources, 27 gaps); every dataset is on a page.
+- Reviewed the monthly data update of 1 Dec (PR #2) dataset by dataset; not merged here.
+- Fixed four dead Library links, the row order of `mobility/new_cars_by_fuel`, the note on the plant register charts,
+  and outdated counts in the README.
+
+### Findings on data availability
+- The stats.swiss API returns the same rows in varying order, so its file hash changes without any change in the data.
+- The plant register gives each plant's current power. Booking it in the first year puts 115 MW of PV in 2010, against
+  98 MW with the initial power; `PlantDetail.csv` in the same download has the dated steps.
+- "Update data" failed on 1 Oct because GitHub Actions was not allowed to open pull requests, and on 1 Nov in the
+  download step (which source is only in the run log, which needs a login).
+
 ## 2026-10-23
 
 ### Done

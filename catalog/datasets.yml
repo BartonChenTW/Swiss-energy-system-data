@@ -333,7 +333,7 @@ datasets:
 
   - id: renewables/wind_biomass_installed_capacity
     title: Installed wind and biomass capacity
-    description: Cumulative electrical capacity of wind and biomass plants in the register, by year of commissioning. Only plants still in operation are counted, at their current power, so earlier years are slightly understated.
+    description: Cumulative electrical capacity of wind and biomass plants in the register, by year of commissioning. Only plants still in operation are counted, at their current power from their first year on. Removed plants are therefore missing and later expansions are dated too early, so past values are approximate and change with each update.
     source: bfe_production_plants
     chart: line
     status: official
@@ -341,7 +341,7 @@ datasets:
 
   - id: renewables/pv_installed_capacity
     title: Installed solar PV capacity
-    description: Cumulative capacity of PV plants in the register, by year of commissioning. Only plants still in operation are counted, at their current power, so earlier years are slightly understated.
+    description: Cumulative capacity of PV plants in the register, by year of commissioning. Only plants still in operation are counted, at their current power from their first year on. Removed plants are therefore missing and later expansions are dated too early, so past values are approximate and change with each update.
     source: bfe_production_plants
     chart: line
     status: official
