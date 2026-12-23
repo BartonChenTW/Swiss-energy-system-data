@@ -1,6 +1,7 @@
 """Shared paths, catalog loading/validation, the tidy-data contract and provenance."""
 import hashlib
 import json
+from contextlib import contextmanager
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -20,6 +21,7 @@ MAP_COLUMNS = ["lat", "lon", "country", "kind", "detail"]
 # or a week of the year (W02). Periods sort as text, so these formats keep time order.
 PERIOD_PATTERN = r"^(\d{4}-\d{2}(-\d{2})?|W\d{2})$"
 MANIFEST_NAME = "_manifest.json"
+FAILED_NAME = "_failed.txt"  # in data/raw/<source>/ while its last download is incomplete; holds the reason
 
 # Controlled vocabulary, documented in catalog/README.md
 THEMES = {"national", "buildings", "electricity", "renewables", "heat", "mobility",
@@ -190,6 +192,15 @@ def write_manifest(source_dir: Path, manifest: dict) -> None:
     (source_dir / MANIFEST_NAME).write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
 
+def input_sources(csv: Path) -> list[str]:
+    """Ids of all sources whose raw files a dataset was built from (data/raw/<source id>/...)."""
+    meta = csv.with_suffix(".meta.json")
+    if not meta.exists():
+        return []
+    files = [i.get("file", "") for i in json.loads(meta.read_text(encoding="utf-8")).get("inputs", [])]
+    return list(dict.fromkeys(f.split("/")[2] for f in files if f.startswith("data/raw/")))
+
+
 def input_record(path: Path) -> dict:
     """Provenance of one raw input: the fetch manifest entry, or file facts for manual downloads."""
     entry = read_manifest(path.parent).get(path.name)
@@ -237,6 +248,33 @@ def validate_tidy(df: pd.DataFrame, name: str) -> None:
         raise ValueError(f"{name}: duplicate ({x}, category) rows:\n{df[dupes]}")
 
 
+_undo = None  # inside all_or_nothing(): (path, earlier content) of each file written
+
+
+@contextmanager
+def all_or_nothing():
+    """If the block fails, put back every file write_tidy() changed in it, as it was before the block."""
+    global _undo
+    _undo = []
+    try:
+        yield
+    except BaseException:
+        for path, old in reversed(_undo):
+            if old is None:
+                path.unlink(missing_ok=True)
+            elif path.read_bytes() != old:
+                path.write_bytes(old)
+        raise
+    finally:
+        _undo = None
+
+
+def write_text(path: Path, text: str) -> None:
+    if _undo is not None:
+        _undo.append((path, path.read_bytes() if path.exists() else None))
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
 def write_tidy(df: pd.DataFrame, dataset_id: str, inputs: list[Path], processor: str, notes: str | None = None) -> Path:
     """Validate and write data/processed/<dataset_id>.csv plus its .meta.json provenance record."""
     x = x_column(df)
@@ -256,7 +294,7 @@ def write_tidy(df: pd.DataFrame, dataset_id: str, inputs: list[Path], processor:
             print(f"  unchanged {path.relative_to(ROOT)}")
             return path
 
-    path.write_text(csv_text, encoding="utf-8", newline="\n")
+    write_text(path, csv_text)
     meta = {
         "dataset": dataset_id,
         "processor": processor,
@@ -267,6 +305,6 @@ def write_tidy(df: pd.DataFrame, dataset_id: str, inputs: list[Path], processor:
     }
     if notes:
         meta["notes"] = notes
-    meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    write_text(meta_path, json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
     print(f"  wrote {path.relative_to(ROOT)} ({len(df)} rows, {meta[f'{x}s'][0]}–{meta[f'{x}s'][1]})")
     return path

@@ -13,7 +13,7 @@ from datetime import date
 import pandas as pd
 
 from .changelog import site_version
-from .common import PROCESSED_DIR, ROOT, SITE_DATA_DIR, load_catalog, load_gaps, validate_tidy, x_column
+from .common import PROCESSED_DIR, ROOT, SITE_DATA_DIR, input_sources, load_catalog, load_gaps, validate_tidy, x_column
 
 
 def to_series(df: pd.DataFrame) -> tuple[list[int | str], list[dict]]:
@@ -41,15 +41,6 @@ def provenance(csv) -> dict | None:
         "inputs": [{k: i.get(k) for k in ("url", "retrieved", "last_modified")} for i in m.get("inputs", [])],
         "notes": m.get("notes"),
     }
-
-
-def input_sources(csv) -> list[str]:
-    """Ids of all sources whose raw files a dataset was built from (data/raw/<source id>/...)."""
-    meta = csv.with_suffix(".meta.json")
-    if not meta.exists():
-        return []
-    files = [i.get("file", "") for i in json.loads(meta.read_text(encoding="utf-8")).get("inputs", [])]
-    return list(dict.fromkeys(f.split("/")[2] for f in files if f.startswith("data/raw/")))
 
 
 def write_json(obj, path) -> None:
