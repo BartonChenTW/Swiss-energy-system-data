@@ -268,5 +268,5 @@ def write_tidy(df: pd.DataFrame, dataset_id: str, inputs: list[Path], processor:
     if notes:
         meta["notes"] = notes
     meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    print(f"  wrote {path.relative_to(ROOT)} ({len(df)} rows, {meta[f'{x}s'][0]}â€“{meta[f'{x}s'][1]})")
+    print(f"  wrote {path.relative_to(ROOT)} ({len(df)} rows, {meta[f'{x}s'][0]}–{meta[f'{x}s'][1]})")
     return path

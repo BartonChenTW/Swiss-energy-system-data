@@ -29,7 +29,7 @@ PLUG_IN = ["Battery-electric", "Plug-in hybrid"]
 def by_fuel(path) -> pd.DataFrame:
     """Wide table: one row per year, one column per label, plus 'total'."""
     raw = pd.read_csv(path, usecols=["TIME_PERIOD", "UV_RV_FUEL", "OBS_VALUE"])
-    total = raw[raw["UV_RV_FUEL"] == "_T"].set_index("TIME_PERIOD")["OBS_VALUE"]
+    total = raw[raw["UV_RV_FUEL"] == "_T"].set_index("TIME_PERIOD")["OBS_VALUE"].sort_index()  # API row order varies
     parts = raw[raw["UV_RV_FUEL"] != "_T"]
     unmapped = set(parts["UV_RV_FUEL"]) - set(FUELS)
     if unmapped:
