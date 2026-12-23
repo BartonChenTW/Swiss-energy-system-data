@@ -1,20 +1,20 @@
 {
   "dataset": "supply/gas_net_imports_monthly",
   "processor": "pipeline.process.bfe_gas_nettoimport",
-  "generated": "2026-10-26T17:06:10+00:00",
-  "rows": 321,
+  "generated": "2026-12-01T23:28:53+00:00",
+  "rows": 322,
   "periods": [
     "2000-01",
-    "2026-09"
+    "2026-10"
   ],
   "inputs": [
     {
       "file": "data/raw/bfe_gas_nettoimport/ogd111_gas_nettoimport.csv",
       "url": "https://www.bfe-ogd.ch/ogd111/ogd111_gas_nettoimport.csv",
-      "retrieved": "2026-10-26T15:59:21+00:00",
-      "last_modified": "Tue, 20 Oct 2026 12:58:49 GMT",
-      "sha256": "d21c57ad5ac456a505a75fc0232c857db15c14ee94d66cd18adf4b996f08d0e2",
-      "bytes": 5201
+      "retrieved": "2026-12-01T23:28:47+00:00",
+      "last_modified": "Mon, 23 Nov 2026 10:25:16 GMT",
+      "sha256": "9b1fe7b5ae84d209e493913cfc3123fc0cd492597f005a5791932a6788705127",
+      "bytes": 5218
     }
   ]
 }
