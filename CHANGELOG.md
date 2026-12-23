@@ -13,6 +13,9 @@ with today's date; `python -m pipeline.build_site` picks up the top released ent
 - Chart cards can switch between two datasets in different units (`data-alt` on the card).
 - Security of supply: map of 61 gas storage sites in Germany, France, Italy and Austria from the GIE AGSI+ facility listing, placed by hand at the nearest town, with what is known and unknown about them. New data gap on site-level storage data and Swiss storage bookings abroad.
 - Map datasets (`chart: map`, with `lat` and `lon` columns), drawn with Leaflet on OpenStreetMap.
+### Changed
+- Data update of 1 December 2026: 20 datasets on buildings, electricity, district heating, renewables and security of supply, with new weekly and monthly values and small revisions of the building, plant and heating network registers.
+- Renewables: the numbers of PV plants and wind turbines in the text match the updated register.
 ### Fixed
 - Library: new links for the GEAK statistics, the Building Programme's annual report, ich-tanke-strom.ch and Hydro-CH2018, whose old pages are gone.
 - Renewables: the PV, wind and biomass capacity charts now say that later expansions are counted from a plant's first year, so past values change with each update.

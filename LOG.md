@@ -7,6 +7,18 @@ whether the data is enough to train a foundation model for the building domain.
 
 Open work is in [TODO.md](TODO.md). Site releases are in [CHANGELOG.md](CHANGELOG.md).
 
+## 2026-12-24
+
+### Done
+- Merged the monthly data update of 1 Dec (PR #2) after the review of 23 Dec, and updated the PV and wind numbers in
+  the text of the Renewables page.
+
+### Findings on data availability
+- Heat pumps are the main heating source of 17.2 % of residential buildings with a recorded source, up from 16.0 % in
+  October. The jump is probably due to cantons loading records in batches, not only to new installations.
+- Storage lakes have been below the 2000–2025 minimum in most weeks since late May 2026, and run-of-river production in
+  September 2026 (1,083 GWh) was the lowest September since 2000.
+
 ## 2026-12-23
 
 ### Done
