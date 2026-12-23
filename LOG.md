@@ -12,6 +12,15 @@ Open work is in [TODO.md](TODO.md). Site releases are in [CHANGELOG.md](CHANGELO
 ### Done
 - Merged the monthly data update of 1 Dec (PR #2) after the review of 23 Dec, and updated the PV and wind numbers in
   the text of the Renewables page.
+- The monthly update no longer stops at the first error (as on 1 Nov): `pipeline.fetch` retries failed downloads, a source
+  that still fails keeps its data, and the run summary and the pull request name it. Offline tests in `tests/`.
+
+### Decisions
+- A processor that fails is treated like a failed download: its data stays as it was, the others go on, and the run ends
+  as failed. One changed file format should not hold back the other sources, and if a processor fails halfway, the files
+  it already wrote are put back.
+- A processor that reads several sources is skipped if any of them failed. Which sources it reads is taken from the
+  provenance (`.meta.json`) of its datasets, so there is no second list to maintain.
 
 ### Findings on data availability
 - Heat pumps are the main heating source of 17.2 % of residential buildings with a recorded source, up from 16.0 % in

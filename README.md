@@ -71,6 +71,15 @@ catalog/sources.yml ─fetch─► data/raw/ ─process─► data/processed/ �
 | build | `python -m pipeline.build_site` | Converts datasets and catalogue into JSON for the site |
 | preview | `python -m http.server -d docs 8000` | Serves the site at <http://localhost:8000> |
 
+**When something fails.** `fetch` tries a download again after a timeout, a lost connection,
+HTTP 429 or a server error, up to four times. If a source still fails, it keeps its earlier
+files, and `process` skips every processor that reads it. A processor that fails has its files
+put back as they were. The other sources go on, the command ends with a non-zero exit code,
+and `data/raw/_report.md` names each source that was not updated and why. To retry only the
+failed sources, run `python -m pipeline.fetch` again. The monthly update works the same way: it
+opens the pull request with the sources that worked, and then ends as failed. Test all this
+offline with `python -m unittest`.
+
 ## Repository layout
 
 ```
@@ -84,6 +93,7 @@ pipeline/
   changelog.py      reads CHANGELOG.md into the site version shown in the footer
   fetch.py  check.py  build_site.py
   process/          one module per source; _template.py to start a new one
+tests/              tests of the update when downloads or processors fail (no internet needed)
 docs/               the website (plain HTML + Chart.js, no build step)
 .github/workflows/  pages.yml (check + deploy on push) · update-data.yml (monthly refresh PR)
 ```

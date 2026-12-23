@@ -102,7 +102,8 @@ Known gaps so far (ticked: on the gaps page):
 - [ ] **Every April:** the FOEN greenhouse gas inventory is published as a new LINDAS cube version. Update the version number in the `foen_ghg_inventory` query in `catalog/sources.yml`.
 - [ ] **New SFOE editions:** pubdb download ids change (e.g. `bfe_self_consumption_survey`, id 12429). Update the URL when a new edition appears.
 - [x] **Before 19 Oct 2026:** bump the actions in both workflows to their Node 24 releases (done 19 Oct 2026).
-- [ ] **Monthly update:** retry failed downloads in `pipeline/fetch.py` and name the source that failed. One failed download stops the whole run, as on 1 Nov 2026.
+- [x] **Monthly update:** retry failed downloads in `pipeline/fetch.py` and name the source that failed. One failed download stopped the whole run on 1 Nov 2026.
+- [ ] **Monthly update:** when "Update data" ends as failed, look up the source in the run summary. Merge the pull request before the next run: a later run rebuilds it, and a source that fails then drops out of it.
 - [ ] **Monthly update:** GitHub disables scheduled workflows in public repositories after 60 days without activity. Check that "Update data" is still enabled when `main` has been quiet for two months.
 - [ ] When merging a data update, compare the numbers written in the page text with the new data (e.g. PV plants, capacity and wind turbines in `docs/renewables.html`). Last done for the update of 1 Dec 2026.
 - [ ] Date later expansions of PV and biomass plants correctly, using the power history in `PlantDetail.csv` of the plant register.

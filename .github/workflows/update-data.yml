@@ -1,6 +1,8 @@
 name: Update data
 
 # Re-fetch sources and re-run processors; opens a PR if processed data changed.
+# A source that fails keeps its data and is named in the run summary and the PR; the run goes on
+# with the other sources, opens the PR, and then ends as failed so that GitHub sends a notification.
 on:
   schedule:
     - cron: "0 5 1 * *"   # 05:00 UTC on the 1st of each month
@@ -20,13 +22,23 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python -m pipeline.fetch --force
-      - run: python -m pipeline.process
+      - id: fetch
+        run: python -m pipeline.fetch --force
+        continue-on-error: true
+      - id: process
+        run: python -m pipeline.process      # also writes the summary, and the report used as PR text
+        continue-on-error: true
       - run: python -m pipeline.check        # fails the run if the catalog or a processed CSV is invalid
       - uses: peter-evans/create-pull-request@v8
+        if: steps.process.outputs.updated == 'true'   # with no new data, an open PR would be emptied and closed
         with:
           branch: data-update
           commit-message: "Update processed data"
           title: "Monthly data update"
-          body: "Automated re-fetch of sources in `catalog/sources.yml`. Review the diff in `data/processed/` (CSVs and `.meta.json` provenance) before merging."
+          body-path: data/raw/_report.md
           add-paths: data/processed
+      - name: Fail the run if a source was not updated
+        if: steps.fetch.outcome == 'failure' || steps.process.outcome == 'failure'
+        run: |
+          cat data/raw/_report.md
+          exit 1
