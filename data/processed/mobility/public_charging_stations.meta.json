@@ -1,7 +1,7 @@
 {
   "dataset": "mobility/public_charging_stations",
   "processor": "pipeline.process.bfe_charging_infrastructure",
-  "generated": "2026-12-01T23:28:53+00:00",
+  "generated": "2026-12-24T21:22:40+00:00",
   "rows": 12,
   "years": [
     2020,
@@ -11,11 +11,11 @@
     {
       "file": "data/raw/bfe_charging_infrastructure/ich_tanke_strom_Kennzahlen_monatlich.csv",
       "url": "https://www.uvek-gis.admin.ch/BFE/ogd/57/ich_tanke_strom_Kennzahlen_monatlich.csv",
-      "retrieved": "2026-12-01T23:28:42+00:00",
-      "last_modified": "Tue, 03 Nov 2026 13:40:54 GMT",
-      "sha256": "4a9408ad2db965957c394ee622aeedcf3526114ed9b757fd80a8bb4ca7d8e368",
-      "bytes": 43207
+      "retrieved": "2026-12-24T21:22:27+00:00",
+      "last_modified": "Wed, 02 Dec 2026 08:35:21 GMT",
+      "sha256": "c084e271f4df1d6816ae89993b4b51bdc4a81ab357845505e8f647ff2dc4fca8",
+      "bytes": 43924
     }
   ],
-  "notes": "December values; latest month in the file: 2026-10."
+  "notes": "December values; latest month in the file: 2026-11."
 }

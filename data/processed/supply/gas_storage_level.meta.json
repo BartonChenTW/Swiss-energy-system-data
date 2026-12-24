@@ -1,21 +1,21 @@
 {
   "dataset": "supply/gas_storage_level",
   "processor": "pipeline.process.bfe_gas_storage_eu",
-  "generated": "2026-12-01T23:28:53+00:00",
-  "rows": 4150,
+  "generated": "2026-12-24T21:22:40+00:00",
+  "rows": 4170,
   "periods": [
     "2011-01-03",
-    "2026-11-23"
+    "2026-12-21"
   ],
   "inputs": [
     {
       "file": "data/raw/bfe_gas_storage_eu/ogd102_fuellstand_gasspeicher.csv",
       "url": "https://www.bfe-ogd.ch/ogd102_fuellstand_gasspeicher.csv",
-      "retrieved": "2026-12-01T23:28:48+00:00",
-      "last_modified": "Tue, 01 Dec 2026 09:00:19 GMT",
-      "sha256": "1cf3df4919451806b24e8e16aa0b812bc07e682972393411596a49d6813ec0e9",
-      "bytes": 812668
+      "retrieved": "2026-12-24T21:22:31+00:00",
+      "last_modified": "Thu, 24 Dec 2026 09:00:19 GMT",
+      "sha256": "9d1d4e68ff7cd89607ef40b5368b464c27479f6a9e515d74f49c90d887677d0d",
+      "bytes": 815917
     }
   ],
-  "notes": "Last Monday in the file: 23 Nov 2026."
+  "notes": "Last Monday in the file: 21 Dec 2026."
 }

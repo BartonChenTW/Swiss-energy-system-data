@@ -1,7 +1,7 @@
 {
   "dataset": "renewables/pv_per_building_by_canton",
   "processor": "pipeline.process.bfe_production_plants",
-  "generated": "2026-12-01T23:28:56+00:00",
+  "generated": "2026-12-24T21:22:43+00:00",
   "rows": 26,
   "years": [
     2026,
@@ -11,7 +11,7 @@
     {
       "file": "data/raw/bfe_production_plants/ch.bfe.elektrizitaetsproduktionsanlagen.zip",
       "url": "https://data.geo.admin.ch/ch.bfe.elektrizitaetsproduktionsanlagen/csv/2056/ch.bfe.elektrizitaetsproduktionsanlagen.zip",
-      "retrieved": "2026-12-01T23:27:14+00:00",
+      "retrieved": "2026-12-24T21:16:18+00:00",
       "last_modified": "Thu, 12 Nov 2026 16:25:05 GMT",
       "sha256": "00132bd0ee0f4ce90a4961032f9d2a42245dd01f62570f728a60dfc573fbcc5f",
       "bytes": 19480133
@@ -19,11 +19,11 @@
     {
       "file": "data/raw/bfs_gwr/ch.zip",
       "url": "https://public.madd.bfs.admin.ch/ch.zip",
-      "retrieved": "2026-12-01T23:27:49+00:00",
-      "last_modified": "Tue, 01 Dec 2026 04:08:05 GMT",
-      "sha256": "aee147e93bb8bb514fe75d53ee025c6376c101d6caa08cd37fd4326b66ac4999",
-      "bytes": 951093914
+      "retrieved": "2026-12-24T21:16:44+00:00",
+      "last_modified": "Thu, 24 Dec 2026 05:47:37 GMT",
+      "sha256": "38b54f0b5c0282d11ffae88c0b66fc20d526d65b96470cfc3abae98a38754716",
+      "bytes": 952717444
     }
   ],
-  "notes": "Switzerland: 2.83 kW per building (9,004 MW on 3,182,362 existing buildings)."
+  "notes": "Switzerland: 2.83 kW per building (9,004 MW on 3,185,197 existing buildings)."
 }

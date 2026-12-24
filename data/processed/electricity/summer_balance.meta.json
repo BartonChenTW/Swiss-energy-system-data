@@ -1,7 +1,7 @@
 {
   "dataset": "electricity/summer_balance",
   "processor": "pipeline.process.bfe_swissgrid_production",
-  "generated": "2026-12-01T23:28:57+00:00",
+  "generated": "2026-12-24T21:22:44+00:00",
   "rows": 20,
   "years": [
     2017,
@@ -11,18 +11,18 @@
     {
       "file": "data/raw/bfe_swissgrid_production/ogd104_stromproduktion_swissgrid.csv",
       "url": "https://www.bfe-ogd.ch/ogd104_stromproduktion_swissgrid.csv",
-      "retrieved": "2026-12-01T23:28:17+00:00",
-      "last_modified": "Tue, 01 Dec 2026 09:00:18 GMT",
-      "sha256": "b2ea41702f155964b541c13f21d4feedb3fbcb7843acb0f2624cb9a2a4e78475",
-      "bytes": 688250
+      "retrieved": "2026-12-24T21:22:08+00:00",
+      "last_modified": "Thu, 24 Dec 2026 09:00:18 GMT",
+      "sha256": "a7443681393c741580d6a6ced381b4320f9a106a088dc51f2093683d2d8e9e8a",
+      "bytes": 692514
     },
     {
       "file": "data/raw/bfe_swissgrid_consumption/ogd103_stromverbrauch_swissgrid_lv_und_endv.csv",
       "url": "https://www.bfe-ogd.ch/ogd103_stromverbrauch_swissgrid_lv_und_endv.csv",
-      "retrieved": "2026-12-01T23:28:18+00:00",
-      "last_modified": "Tue, 01 Dec 2026 09:00:18 GMT",
-      "sha256": "ab0f6eda85cf8479e4127006d0f9fea8aa5f335a64b243822d66da9a880c02fe",
-      "bytes": 68273
+      "retrieved": "2026-12-24T21:22:08+00:00",
+      "last_modified": "Thu, 24 Dec 2026 09:00:19 GMT",
+      "sha256": "847d3d5fdaa3ee76c255a7289bfc67d216dfde505df11452ed68850c581e5a2a",
+      "bytes": 68843
     }
   ],
   "notes": "Summer half-years 2017–2026. Dashboard consumption differs from the official annual statistics by up to ~3%."

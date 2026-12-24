@@ -25,6 +25,7 @@ year,category,value,unit
 2023,Storage capacity,8.895,TWh
 2024,Storage capacity,8.9,TWh
 2025,Storage capacity,8.895,TWh
+2026,Storage capacity,8.895,TWh
 2000,Autumn high (yearly maximum),8.231,TWh
 2001,Autumn high (yearly maximum),7.935,TWh
 2002,Autumn high (yearly maximum),7.65,TWh
@@ -51,6 +52,7 @@ year,category,value,unit
 2023,Autumn high (yearly maximum),7.842,TWh
 2024,Autumn high (yearly maximum),7.646,TWh
 2025,Autumn high (yearly maximum),7.6,TWh
+2026,Autumn high (yearly maximum),6.639,TWh
 2000,Spring low (yearly minimum),0.703,TWh
 2001,Spring low (yearly minimum),1.039,TWh
 2002,Spring low (yearly minimum),1.444,TWh
@@ -77,3 +79,4 @@ year,category,value,unit
 2023,Spring low (yearly minimum),2.519,TWh
 2024,Spring low (yearly minimum),1.644,TWh
 2025,Spring low (yearly minimum),1.138,TWh
+2026,Spring low (yearly minimum),1.051,TWh
