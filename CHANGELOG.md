@@ -11,10 +11,11 @@ with today's date; `python -m pipeline.build_site` picks up the top released ent
 ### Added
 - Security of supply: the gas storage chart can show the gas stored in TWh as well as the fill level in % of capacity (new dataset `supply/gas_storage_level`).
 - Chart cards can switch between two datasets in different units (`data-alt` on the card).
-- Security of supply: map of 61 gas storage sites in Germany, France, Italy and Austria from the GIE AGSI+ facility listing, placed by hand at the nearest town, with what is known and unknown about them. New data gap on site-level storage data and Swiss storage bookings abroad.
+- Security of supply: map of 60 gas storage sites in Germany, France, Italy and Austria from the GIE AGSI+ facility listing, placed by hand at the nearest town, with what is known and unknown about them. New data gap on site-level storage data and Swiss storage bookings abroad.
 - Map datasets (`chart: map`, with `lat` and `lon` columns), drawn with Leaflet on OpenStreetMap.
 ### Changed
 - Data update of 1 December 2026: 20 datasets on buildings, electricity, district heating, renewables and security of supply, with new weekly and monthly values and small revisions of the building, plant and heating network registers.
+- Data update of 24 December 2026: new or revised values in 15 datasets on buildings, electricity, renewables and security of supply. The survey of PV self-consumption now includes 2025, and its PV capacity without self-consumption in 2024 is revised from 1,648 to 1,293 MW. The heat index of Geneva buildings was not updated, because the canton's server did not answer.
 - Renewables: the numbers of PV plants and wind turbines in the text match the updated register.
 - Monthly data update: a source that cannot be downloaded or processed keeps its last good data and is named in the update, and the other sources are updated as usual. The downloads end after 45 minutes at the latest.
 ### Fixed

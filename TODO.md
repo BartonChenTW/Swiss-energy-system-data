@@ -73,7 +73,7 @@ Identified in `catalog/sources.yml` with `status: planned`. Set `status: active`
 Known gaps so far (ticked: on the gaps page):
 
 - [x] **Buildings:** no national open energy performance certificates (GEAK); no renovation-rate series; measured energy use per building only in Geneva; no embodied emissions of the stock; SIA norms are paid; the open Minergie dataset is incomplete.
-- [x] **Electricity:** no register of ZEV, virtual ZEV or LEG and their members; self-consumption known only from the SFOE survey of grid operators (2019–2024).
+- [x] **Electricity:** no register of ZEV, virtual ZEV or LEG and their members; self-consumption known only from the SFOE survey of grid operators (2019–2025).
 - [x] **Heat:** the thermal networks register is voluntary and incomplete (power missing for about a sixth, commissioning year for about a quarter, energy for about half); the district heat input mix exists only as a spreadsheet table.
 - [x] **Mobility:** SFOE keeps no history of charger status; no open charging-session or home-charging data; MZMV travel diaries need an FSO contract; utility smart-charging pilots (EKZ, BKW, CKW) publish no data.
 - [x] **Licences to clarify** (on the page; still to ask the publishers): ChargePlace Scotland, Dundee, My Electric Avenue (not stated); UrbanEV and CHARGED (scraped from apps).
