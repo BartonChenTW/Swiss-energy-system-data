@@ -2,7 +2,8 @@
 
     python -m unittest
 
-No internet and no server: every request gets a prepared answer, and pauses are only recorded.
+No internet and no server: every request gets a prepared answer, pauses are only recorded, and
+the tests of the time limits shorten them to less than a second.
 Each test works in a temporary project with three sources and their processors:
 alpha (files a1.csv and a2.csv, one dataset each), beta (b.csv), and gamma (g.csv, and also reads b.csv).
 """
@@ -13,6 +14,7 @@ import os
 import re
 import sys
 import tempfile
+import threading
 import unittest
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -50,6 +52,14 @@ def csv(value: int, file: str) -> bytes:
     return f"year,category,value,unit\n2024,{file},{value},GWh\n".encode()
 
 
+class Trickle(io.BytesIO):
+    """Content that arrives one byte at a time: about 2 s for one of these files."""
+
+    def read(self, size=-1):
+        threading.Event().wait(0.05)  # time.sleep only records pauses here
+        return super().read(1)
+
+
 class UpdateTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -58,7 +68,7 @@ class UpdateTest(unittest.TestCase):
         self.raw, self.processed = self.root / "data/raw", self.root / "data/processed"
         for folder in ("catalog", "processors", "data/raw", "data/processed"):
             (self.root / folder).mkdir(parents=True)
-        catalog = {sid: {"id": sid, "name": f"Source {sid}",
+        catalog = self.catalog = {sid: {"id": sid, "name": f"Source {sid}",
                          "downloads": [{"url": f"https://{sid}.example/{f}", "filename": f} for f in files]}
                    for sid, files in SOURCES.items()}
         (self.root / "catalog/sources.yml").write_text(json.dumps({"sources": list(catalog.values())}), encoding="utf-8")
@@ -97,15 +107,17 @@ class UpdateTest(unittest.TestCase):
     def get(self, url, stream, timeout):
         """In place of requests.get: the next prepared answer for `url`; the last one repeats.
 
-        An answer is the content, an exception, or (status, headers, content).
+        An answer is the content, an exception, (status, headers, content), or a function that returns one of these.
         """
         self.requested.append(url)
         answers = self.answers[url]
         answer = answers.pop(0) if len(answers) > 1 else answers[0]
+        if callable(answer):
+            answer = answer()
         if isinstance(answer, Exception):
             raise answer
         status, headers, body = answer if isinstance(answer, tuple) else (200, {}, answer)
-        raw = urllib3.HTTPResponse(io.BytesIO(body), headers, status, preload_content=False)
+        raw = urllib3.HTTPResponse(body if isinstance(body, Trickle) else io.BytesIO(body), headers, status, preload_content=False)
         return requests.adapters.HTTPAdapter().build_response(requests.Request("GET", url).prepare(), raw)
 
     def run_step(self, main, args) -> int:
@@ -225,6 +237,84 @@ class UpdateTest(unittest.TestCase):
         self.assertEqual(self.run_step(process.main, ["beta"]), 1)
         self.assertIn("the download was interrupted", self.log)
         self.assert_updated()
+
+    # ---------- time limits ----------
+
+    def use_one_host(self):
+        """All files now come from one.example."""
+        for source in self.catalog.values():
+            for item in source["downloads"]:
+                item["url"] = f"https://one.example/{item['filename']}"
+        self.answers = {url.replace(url.split("/")[2], "one.example"): a for url, a in self.answers.items()}
+
+    def limits(self, **seconds):
+        return mock.patch.multiple(fetch, create=True, **seconds)
+
+    def test_normal_download_is_logged_with_size_and_time(self):
+        content = b"x" * 3_000_000
+        self.answers["https://beta.example/b.csv"] = [(200, {"Last-Modified": "yesterday"}, content)]
+        self.assertEqual(self.run_step(fetch.main, ["--force", "--source", "beta"]), 0)
+        self.assertRegex(self.log, r"\[beta\] 3\.000 MB in \d+\.\d s")
+        self.assertEqual((self.raw / "beta/b.csv").read_bytes(), content)
+        record = common.read_manifest(self.raw / "beta")["b.csv"]
+        self.assertEqual((record["bytes"], record["sha256"], record["last_modified"]),
+                         (len(content), common.sha256(self.raw / "beta/b.csv"), "yesterday"))
+
+    def test_trickling_download_is_stopped(self):
+        """It is not tried again, and a file whose announced size needs longer gets that time."""
+        self.use_one_host()
+        a1 = csv(2, "a1.csv")
+        self.answers["https://one.example/a1.csv"] = [(200, {"Content-Length": str(len(a1))}, Trickle(a1))]
+        for f in ("b.csv", "g.csv"):
+            self.answers[f"https://one.example/{f}"] = [(200, {}, Trickle(csv(2, f)))]
+        with self.limits(TRY_LIMIT=0.5, SHORT_LIMIT=0.5, MIN_SPEED=5):
+            self.assertEqual(self.update(), (1, 1))
+        self.assert_updated("national/a1", "national/a2")
+        self.assertEqual((len(self.requested), self.pauses), (4, []))
+        self.assertRegex(self.report, r"b\.csv: download too slow \(0\.0 MB in \d s\) at one\.example\.")
+        self.assertRegex(self.report, r"g\.csv: download too slow .* at one\.example, tried only once because this host had failed before")
+        self.assertEqual(list(self.raw.rglob("*.part")), [])
+
+    def test_server_that_never_starts_to_answer(self):
+        """For example one that sends its headers a byte at a time, which no timeout of requests notices."""
+        def answer():
+            threading.Event().wait(2)
+            return csv(2, "b.csv")
+        self.answers["https://beta.example/b.csv"] = [answer]
+        with self.limits(TRY_LIMIT=0.5):
+            self.assertEqual(self.update(), (1, 1))
+        self.assert_updated("national/a1", "national/a2")
+        self.assertIn("b.csv: no answer in time (0.0 MB in ", self.report)
+
+    def test_silent_host_gets_all_tries_only_once(self):
+        self.use_one_host()
+        for f in ("a1.csv", "g.csv"):
+            self.answers[f"https://one.example/{f}"] = [requests.ConnectTimeout()]
+        self.assertEqual(self.update(), (1, 1))
+        self.assertEqual([url.rpartition("/")[2] for url in self.requested], ["a1.csv"] * 4 + ["b.csv", "g.csv"])
+        self.assertEqual(self.pauses, [10, 60, 180])
+        self.assert_updated("national/b")  # its only try worked
+        self.assertIn("a1.csv: no answer in time at one.example, tried 4 times", self.report)
+        self.assertIn("g.csv: no answer in time at one.example, tried only once because this host had failed before", self.report)
+
+    def test_time_for_all_downloads_is_up(self):
+        """Sources that were not reached are reported like any other failure; what has arrived is processed."""
+        self.answers["https://beta.example/b.csv"] = [(200, {}, Trickle(csv(2, "b.csv")))]
+        with self.limits(RUN_LIMIT=1):
+            self.assertEqual(self.update(), (1, 1))
+        self.assertNotIn("https://gamma.example/g.csv", self.requested)
+        self.assert_updated("national/a1", "national/a2")
+        self.assertRegex(self.report, r"\*\*beta\*\* .*: download failed: b\.csv: not finished within the \d+ minutes for all downloads")
+        self.assertRegex(self.report, r"\*\*gamma\*\* .*: download failed: g\.csv: not reached within the \d+ minutes for all downloads")
+        self.assertNotIn("Never downloaded here", self.report)
+        self.assertEqual(self.output, "updated=true\n")
+
+    def test_no_pause_beyond_the_time_for_all_downloads(self):
+        self.answers["https://beta.example/b.csv"] = [(503, {}, b"")]
+        with self.limits(RUN_LIMIT=30):
+            self.assertEqual(self.update(), (1, 1))
+        self.assertEqual(self.pauses, [10])
+        self.assertIn("server error (HTTP 503) at beta.example, and no time left to try again", self.report)
 
     # ---------- processors ----------
 

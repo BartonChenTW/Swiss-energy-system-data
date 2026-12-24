@@ -14,6 +14,8 @@ Open work is in [TODO.md](TODO.md). Site releases are in [CHANGELOG.md](CHANGELO
   the text of the Renewables page.
 - The monthly update no longer stops at the first error (as on 1 Nov): `pipeline.fetch` retries failed downloads, a source
   that still fails keeps its data, and the run summary and the pull request name it. Offline tests in `tests/`.
+- Time limits for one try of a file and for all downloads together (45 minutes), after a run on GitHub was still in the
+  download step after more than 40 minutes. The log shows the size and time of each source.
 
 ### Decisions
 - A processor that fails is treated like a failed download: its data stays as it was, the others go on, and the run ends

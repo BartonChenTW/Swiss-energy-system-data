@@ -72,7 +72,9 @@ catalog/sources.yml ─fetch─► data/raw/ ─process─► data/processed/ �
 | preview | `python -m http.server -d docs 8000` | Serves the site at <http://localhost:8000> |
 
 **When something fails.** `fetch` tries a download again after a timeout, a lost connection,
-HTTP 429 or a server error, up to four times. If a source still fails, it keeps its earlier
+HTTP 429 or a server error, up to four times. A download that is too slow is stopped, a host that
+failed gets only one short try for each later source, and after 45 minutes `fetch` ends in any case;
+the limits are at the top of `pipeline/fetch.py`. If a source still fails, it keeps its earlier
 files, and `process` skips every processor that reads it. A processor that fails has its files
 put back as they were. The other sources go on, the command ends with a non-zero exit code,
 and `data/raw/_report.md` names each source that was not updated and why. To retry only the

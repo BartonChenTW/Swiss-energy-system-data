@@ -16,7 +16,7 @@ with today's date; `python -m pipeline.build_site` picks up the top released ent
 ### Changed
 - Data update of 1 December 2026: 20 datasets on buildings, electricity, district heating, renewables and security of supply, with new weekly and monthly values and small revisions of the building, plant and heating network registers.
 - Renewables: the numbers of PV plants and wind turbines in the text match the updated register.
-- Monthly data update: a source that cannot be downloaded or processed keeps its last good data and is named in the update, and the other sources are updated as usual.
+- Monthly data update: a source that cannot be downloaded or processed keeps its last good data and is named in the update, and the other sources are updated as usual. The downloads end after 45 minutes at the latest.
 ### Fixed
 - Library: new links for the GEAK statistics, the Building Programme's annual report, ich-tanke-strom.ch and Hydro-CH2018, whose old pages are gone.
 - Renewables: the PV, wind and biomass capacity charts now say that later expansions are counted from a plant's first year, so past values change with each update.

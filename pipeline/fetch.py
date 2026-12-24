@@ -12,10 +12,16 @@ A download that fails for a passing reason is tried again. If it still fails, th
 its earlier files, data/raw/<source>/_failed.txt gives the reason (processors then skip the
 source, and the next fetch tries it again), and the other sources go on. Exits non-zero if any
 source failed.
+
+All downloads together end after RUN_LIMIT; sources not reached by then count as failed. One try
+of one file ends after TRY_LIMIT, or later if the server announces a large file. Once a host has
+failed, its later files get one short try each.
 """
 import argparse
 import hashlib
+import queue
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -27,24 +33,72 @@ from .common import FAILED_NAME, RAW_DIR, load_catalog, now_utc, read_manifest, 
 
 PAUSES = (10, 60, 180)  # seconds before the 2nd, 3rd and 4th try
 MAX_RETRY_AFTER = 600   # a server that asks for a longer pause (seconds) is not asked again in this run
+RUN_LIMIT = 45 * 60     # seconds for all downloads together
+TRY_LIMIT = 5 * 60      # seconds for one try of one file, plus the time for its announced size at MIN_SPEED
+SHORT_LIMIT = 30        # the same, for the only try of a file from a host that has already failed
+MIN_SPEED = 1_000_000   # bytes per second; gives bfs_gwr (953 MB) 21 minutes
 HTTP_REASONS = {401: "access refused", 403: "access refused", 404: "file not found", 410: "file removed",
                 429: "too many requests"}
 
 
-def download(url: str, dest, post: dict | None = None) -> dict:
-    """GET `url` (or POST the JSON body `post`, for query APIs such as PXWeb) into `dest`."""
+class TooSlow(Exception):
+    """A download was stopped because its time was up."""
+
+
+def receive(url: str, post: dict | None, parts: queue.Queue) -> None:
+    """Request `url` and put into `parts`: the response headers, the content in pieces, then None; or the error.
+
+    Runs in its own thread, because the timeouts of `requests` only limit the wait for the next bytes: a server
+    that sends a few now and then could hold the program for hours. download() can leave this thread behind.
+    """
+    try:  # the first timeout is for each address of the host, and some have four
+        request = (requests.post(url, json=post, stream=True, timeout=(15, 300)) if post
+                   else requests.get(url, stream=True, timeout=(15, 60)))
+        with request as r:
+            r.raise_for_status()
+            parts.put(r.headers)
+            for chunk in r.iter_content(chunk_size=1 << 16):
+                parts.put(chunk)
+        parts.put(None)
+    except BaseException as e:
+        parts.put(e)
+
+
+def download(url: str, dest, post: dict | None, limit: float, end: float) -> dict:
+    """GET `url` (or POST the JSON body `post`, for query APIs such as PXWeb) into `dest`.
+
+    Raises TooSlow after `limit` seconds (more for a large file), or when the clock reaches `end`.
+    """
     h = hashlib.sha256()
     size = 0
-    request = requests.post(url, json=post, stream=True, timeout=300) if post else requests.get(url, stream=True, timeout=60)
-    with request as r:
-        r.raise_for_status()
-        with open(dest, "wb") as f:
-            for chunk in r.iter_content(chunk_size=1 << 20):
-                f.write(chunk)
-                h.update(chunk)
-                size += len(chunk)
-        last_modified = r.headers.get("Last-Modified")
-    record = {"url": url, "retrieved": now_utc(), "last_modified": last_modified, "sha256": h.hexdigest(), "bytes": size}
+    headers = None
+    start = time.monotonic()
+    stop = min(start + limit, end)
+    parts = queue.Queue(maxsize=64)
+    threading.Thread(target=receive, args=(url, post, parts), daemon=True).start()
+
+    def next_part():
+        while (left := stop - time.monotonic()) > 0:
+            try:
+                part = parts.get(timeout=min(left, 1))  # not longer, so that Ctrl+C works on Windows
+            except queue.Empty:
+                continue
+            if isinstance(part, BaseException):
+                raise part
+            return part
+        reason = (f"not finished within the {RUN_LIMIT / 60:.0f} minutes for all downloads" if stop == end
+                  else "no answer in time" if headers is None else "download too slow")
+        raise TooSlow(f"{reason} ({size / 1e6:.1f} MB in {time.monotonic() - start:.0f} s)")
+
+    headers = next_part()
+    stop = min(stop + int(headers.get("Content-Length", 0)) / MIN_SPEED, end)
+    with open(dest, "wb") as f:
+        while (chunk := next_part()) is not None:
+            f.write(chunk)
+            h.update(chunk)
+            size += len(chunk)
+    record = {"url": url, "retrieved": now_utc(), "last_modified": headers.get("Last-Modified"),
+              "sha256": h.hexdigest(), "bytes": size}
     if post:
         record["post"] = post
     return record
@@ -86,27 +140,44 @@ def explain(e: Exception) -> str:
     return f"{type(e).__name__}: {e}"
 
 
-def download_with_retries(url: str, dest, post: dict | None = None) -> dict:
-    """download(), tried again after each of PAUSES if the failure looks temporary."""
-    for attempt, pause in enumerate((*PAUSES, None), start=1):
+def download_with_retries(url: str, dest, post: dict | None, end: float, failed_hosts: set) -> dict:
+    """download(), tried again after each of PAUSES if the failure looks temporary.
+
+    A host that still fails, or is too slow, joins `failed_hosts`: its later files get one short try.
+    """
+    host = urlsplit(url).netloc
+    short = host in failed_hosts
+    only_once = ", tried only once because this host had failed before" if short else ""
+    if time.monotonic() >= end:
+        raise RuntimeError(f"not reached within the {RUN_LIMIT / 60:.0f} minutes for all downloads")
+    for attempt, pause in enumerate((None,) if short else (*PAUSES, None), start=1):
         try:
-            return download(url, dest, post)
+            return download(url, dest, post, SHORT_LIMIT if short else TRY_LIMIT, end)
+        except TooSlow as e:
+            failed_hosts.add(host)
+            raise RuntimeError(f"{e} at {host}{only_once}") from e
         except requests.RequestException as e:
-            reason = f"{explain(e)} at {urlsplit(url).netloc}"
+            reason = f"{explain(e)} at {host}"
             asked = retry_after(e)
             if not is_temporary(e):
                 raise RuntimeError(reason) from e
             if pause is None:
-                raise RuntimeError(f"{reason}, tried {attempt} times") from e
+                failed_hosts.add(host)
+                raise RuntimeError(reason + (only_once or f", tried {attempt} times")) from e
             if asked > MAX_RETRY_AFTER:
                 raise RuntimeError(f"{reason}, which asks to wait {asked / 60:.0f} minutes") from e
             pause = max(pause, asked)
+            if time.monotonic() + pause >= end:
+                raise RuntimeError(f"{reason}, and no time left to try again") from e
             print(f"  {reason}, trying again in {pause:.0f} s", flush=True)
             time.sleep(pause)
 
 
-def fetch_source(sid: str, downloads: list[dict], force: bool) -> None:
-    """Download the files of one source. They replace the earlier ones only once all have arrived."""
+def fetch_source(sid: str, downloads: list[dict], force: bool, end: float, failed_hosts: set) -> int:
+    """Download the files of one source; the bytes received.
+
+    The files replace the earlier ones only once all have arrived.
+    """
     source_dir = RAW_DIR / sid
     source_dir.mkdir(parents=True, exist_ok=True)
     failed = source_dir / FAILED_NAME
@@ -124,7 +195,7 @@ def fetch_source(sid: str, downloads: list[dict], force: bool) -> None:
             tmp = source_dir / f"{name}.part"
             new[name] = tmp, None
             try:
-                new[name] = tmp, download_with_retries(item["url"], tmp, item.get("post"))
+                new[name] = tmp, download_with_retries(item["url"], tmp, item.get("post"), end, failed_hosts)
             except RuntimeError as e:
                 raise RuntimeError(f"{name}: {e}") from e
         for name, (tmp, _) in new.items():
@@ -138,6 +209,7 @@ def fetch_source(sid: str, downloads: list[dict], force: bool) -> None:
         for tmp, _ in new.values():
             tmp.unlink(missing_ok=True)
     failed.unlink()
+    return sum(record["bytes"] for _, record in new.values())
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -148,6 +220,8 @@ def main(argv: list[str] | None = None) -> None:
 
     sources, _, _ = load_catalog()
     errors = []
+    failed_hosts = set()
+    end = time.monotonic() + RUN_LIMIT
     for sid in args.source or list(sources):
         if sources[sid].get("status") == "planned":
             print(f"[{sid}] planned source, not downloaded (set status: active in catalog/sources.yml)")
@@ -156,11 +230,14 @@ def main(argv: list[str] | None = None) -> None:
         if not downloads:
             print(f"[{sid}] no automatic downloads configured, skipping")
             continue
+        start = time.monotonic()
         try:
-            fetch_source(sid, downloads, args.force)
+            size = fetch_source(sid, downloads, args.force, end, failed_hosts)
+            if size:
+                print(f"[{sid}] {size / 1e6:.3f} MB in {time.monotonic() - start:.1f} s", flush=True)
         except Exception as e:
             errors.append(f"{sid}: {e}")
-            print(f"[{sid}] FAILED: {e}", flush=True)
+            print(f"[{sid}] FAILED after {time.monotonic() - start:.1f} s: {e}", flush=True)
     if errors:
         sys.exit("Sources that could not be downloaded:\n  " + "\n  ".join(errors))
 

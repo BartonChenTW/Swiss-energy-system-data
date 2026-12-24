@@ -12,9 +12,14 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:                  # two runs would write to the same branch: a new one waits
+  group: update-data
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 75       # only a safety net, no PR then; pipeline.fetch ends by itself after 45 minutes
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -29,8 +34,13 @@ jobs:
         run: python -m pipeline.process      # also writes the summary, and the report used as PR text
         continue-on-error: true
       - run: python -m pipeline.check        # fails the run if the catalog or a processed CSV is invalid
+      - id: changes
+        run: |
+          changes=$(git status --porcelain data/processed)
+          if [ -n "$changes" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
       - uses: peter-evans/create-pull-request@v8
-        if: steps.process.outputs.updated == 'true'   # with no new data, an open PR would be emptied and closed
+        # with no new data, an open PR would be emptied and closed
+        if: steps.process.outputs.updated == 'true' && steps.changes.outputs.changed == 'true'
         with:
           branch: data-update
           commit-message: "Update processed data"
