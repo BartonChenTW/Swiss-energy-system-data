@@ -1,21 +1,21 @@
 {
   "dataset": "electricity/hydro_monthly",
   "processor": "pipeline.process.bfe_electricity_monthly",
-  "generated": "2026-12-01T23:28:53+00:00",
-  "rows": 963,
+  "generated": "2026-12-24T21:22:40+00:00",
+  "rows": 966,
   "periods": [
     "2000-01",
-    "2026-09"
+    "2026-10"
   ],
   "inputs": [
     {
       "file": "data/raw/bfe_electricity_monthly/ogd35_schweizerische_elektrizitaetsbilanz_monatswerte.csv",
       "url": "https://www.bfe-ogd.ch/ogd35/ogd35_schweizerische_elektrizitaetsbilanz_monatswerte.csv",
-      "retrieved": "2026-12-01T23:28:25+00:00",
-      "last_modified": "Mon, 30 Nov 2026 10:10:02 GMT",
-      "sha256": "4efed4c66008ee2ad4d689a3c1b2a9050cb723662b49dc4b65d287232d5ef4de",
-      "bytes": 26034
+      "retrieved": "2026-12-24T21:22:14+00:00",
+      "last_modified": "Wed, 23 Dec 2026 08:55:31 GMT",
+      "sha256": "60954c51fd7d4babb4ae834154a4d7747a5b1b5fd55b99de94107977eea4e5a4",
+      "bytes": 26112
     }
   ],
-  "notes": "Provisional: 2026-01 to 2026-09."
+  "notes": "Provisional: 2026-01 to 2026-10."
 }

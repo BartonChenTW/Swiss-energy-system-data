@@ -1,8 +1,8 @@
 {
   "dataset": "supply/gas_storage_sites",
   "processor": "pipeline.process.gie_agsi_facilities",
-  "generated": "2026-10-26T17:52:01+00:00",
-  "rows": 61,
+  "generated": "2026-12-24T21:22:47+00:00",
+  "rows": 60,
   "years": [
     2026,
     2026
@@ -11,11 +11,11 @@
     {
       "file": "data/raw/gie_agsi_facilities/agsi_facilities.json",
       "url": "https://agsi.gie.eu/api/about?show=listing",
-      "retrieved": "2026-10-26T17:48:35+00:00",
+      "retrieved": "2026-12-24T21:22:37+00:00",
       "last_modified": null,
-      "sha256": "21deae80635ae5a3dda605fca363f6cd2f42bb6cb9a78a3650658aba38bc2678",
-      "bytes": 53975
+      "sha256": "e9f3741cf3109ee730afb11a9efc3983f21bbd66dc1dbb808c0d782d29bb7bd2",
+      "bytes": 53977
     }
   ],
-  "notes": "61 sites. Current AGSI+ entries that name no site: UGS EWE-Zone L (EWE Gasspeicher); EWE H-Gas Zone (EWE Gasspeicher); INNEXPOOL-RWEGSW (RWE Gas Storage West); VGS VTP Storage GPL (VNG Gasspeicher GmbH)."
+  "notes": "60 sites. Current AGSI+ entries that name no site: UGS EWE-Zone L (EWE Gasspeicher); EWE H-Gas Zone (EWE Gasspeicher); INNEXPOOL-RWEGSW (RWE Gas Storage West); VGS VTP Storage GPL (VNG Gasspeicher GmbH)."
 }

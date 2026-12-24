@@ -1,20 +1,20 @@
 {
   "dataset": "electricity/reservoir_storage_extremes",
   "processor": "pipeline.process.bfe_reservoirs",
-  "generated": "2026-12-01T23:28:57+00:00",
-  "rows": 78,
+  "generated": "2026-12-24T21:22:44+00:00",
+  "rows": 81,
   "years": [
     2000,
-    2025
+    2026
   ],
   "inputs": [
     {
       "file": "data/raw/bfe_reservoirs/ogd17_fuellungsgrad_speicherseen.csv",
       "url": "https://www.bfe-ogd.ch/ogd17/ogd17_fuellungsgrad_speicherseen.csv",
-      "retrieved": "2026-12-01T23:28:24+00:00",
-      "last_modified": "Tue, 01 Dec 2026 07:54:46 GMT",
-      "sha256": "3538ee9c8eb96b56b84aded1f07113ab690502d7c07ed70a40df1914743c1d87",
-      "bytes": 84534
+      "retrieved": "2026-12-24T21:22:13+00:00",
+      "last_modified": "Tue, 22 Dec 2026 13:37:31 GMT",
+      "sha256": "4c52c016df0537d55412b927ba48e6aebff4cdff94742d78a9bc0c7dc73007a5",
+      "bytes": 84712
     }
   ],
   "notes": "Lowest spring level: 0.70 TWh (2000)."

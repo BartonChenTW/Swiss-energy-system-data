@@ -3,9 +3,9 @@ year,category,value,unit
 2026,ZG,4.71,kW per building
 2026,TG,4.55,kW per building
 2026,SG,3.65,kW per building
-2026,AI,3.41,kW per building
+2026,AI,3.4,kW per building
 2026,VD,3.27,kW per building
-2026,FR,3.22,kW per building
+2026,FR,3.21,kW per building
 2026,AR,3.18,kW per building
 2026,NE,3.09,kW per building
 2026,SO,2.98,kW per building
@@ -22,6 +22,6 @@ year,category,value,unit
 2026,BS,2.25,kW per building
 2026,VS,2.0,kW per building
 2026,TI,1.98,kW per building
-2026,GR,1.71,kW per building
+2026,GR,1.69,kW per building
 2026,GL,1.68,kW per building
 2026,UR,1.36,kW per building
