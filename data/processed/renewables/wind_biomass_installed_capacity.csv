@@ -25,6 +25,7 @@ year,category,value,unit
 2023,Biomass,235.7,MW
 2024,Biomass,236.8,MW
 2025,Biomass,242.2,MW
+2026,Biomass,243.6,MW
 2000,Wind,0.0,MW
 2001,Wind,0.0,MW
 2002,Wind,0.0,MW
@@ -51,3 +52,4 @@ year,category,value,unit
 2023,Wind,84.4,MW
 2024,Wind,98.5,MW
 2025,Wind,109.7,MW
+2026,Wind,109.7,MW

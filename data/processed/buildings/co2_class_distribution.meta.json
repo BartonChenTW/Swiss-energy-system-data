@@ -1,7 +1,7 @@
 {
   "dataset": "buildings/co2_class_distribution",
   "processor": "pipeline.process.bafu_co2_buildings",
-  "generated": "2026-12-24T21:22:40+00:00",
+  "generated": "2027-01-01T13:31:09+00:00",
   "rows": 7,
   "years": [
     2026,
@@ -11,11 +11,11 @@
     {
       "file": "data/raw/bafu_co2_buildings/klima-co2_ausstoss_gebaeude_2056.csv.zip",
       "url": "https://data.geo.admin.ch/ch.bafu.klima-co2_ausstoss_gebaeude/klima-co2_ausstoss_gebaeude/klima-co2_ausstoss_gebaeude_2056.csv.zip",
-      "retrieved": "2026-12-24T21:16:51+00:00",
-      "last_modified": "Thu, 24 Dec 2026 03:21:45 GMT",
-      "sha256": "d43a4d28f8ea68277156910a41796c9406b5393e8132e2e190059815d3ab47cf",
-      "bytes": 56614864
+      "retrieved": "2027-01-01T13:25:14+00:00",
+      "last_modified": "Fri, 01 Jan 2027 03:19:40 GMT",
+      "sha256": "17dcd5b89b4f5b66f068ace63c418c87c8d6220dc3613cb02e6132eff4b5961d",
+      "bytes": 56630780
     }
   ],
-  "notes": "1,750,066 of 1,810,555 residential buildings have an estimate; for 28% the heating information is more than 20 years old."
+  "notes": "1,750,149 of 1,810,606 residential buildings have an estimate; for 28% the heating information is more than 20 years old."
 }

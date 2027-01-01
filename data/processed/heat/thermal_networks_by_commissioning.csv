@@ -45,6 +45,7 @@ year,category,value,unit
 2023,Waste incineration,33,networks
 2024,Waste incineration,35,networks
 2025,Waste incineration,36,networks
+2026,Waste incineration,37,networks
 1980,Wood,3,networks
 1981,Wood,4,networks
 1982,Wood,5,networks
@@ -91,6 +92,7 @@ year,category,value,unit
 2023,Wood,859,networks
 2024,Wood,884,networks
 2025,Wood,893,networks
+2026,Wood,896,networks
 1980,"Heat pumps (lake, ground, air, wastewater)",3,networks
 1981,"Heat pumps (lake, ground, air, wastewater)",3,networks
 1982,"Heat pumps (lake, ground, air, wastewater)",3,networks
@@ -137,6 +139,7 @@ year,category,value,unit
 2023,"Heat pumps (lake, ground, air, wastewater)",162,networks
 2024,"Heat pumps (lake, ground, air, wastewater)",165,networks
 2025,"Heat pumps (lake, ground, air, wastewater)",167,networks
+2026,"Heat pumps (lake, ground, air, wastewater)",169,networks
 1980,"Other waste heat (industry, nuclear, tunnel)",0,networks
 1981,"Other waste heat (industry, nuclear, tunnel)",0,networks
 1982,"Other waste heat (industry, nuclear, tunnel)",0,networks
@@ -183,6 +186,7 @@ year,category,value,unit
 2023,"Other waste heat (industry, nuclear, tunnel)",38,networks
 2024,"Other waste heat (industry, nuclear, tunnel)",39,networks
 2025,"Other waste heat (industry, nuclear, tunnel)",39,networks
+2026,"Other waste heat (industry, nuclear, tunnel)",40,networks
 1980,Biogas & solar thermal,0,networks
 1981,Biogas & solar thermal,0,networks
 1982,Biogas & solar thermal,0,networks
@@ -229,6 +233,7 @@ year,category,value,unit
 2023,Biogas & solar thermal,14,networks
 2024,Biogas & solar thermal,14,networks
 2025,Biogas & solar thermal,14,networks
+2026,Biogas & solar thermal,14,networks
 1980,Oil & natural gas,3,networks
 1981,Oil & natural gas,3,networks
 1982,Oil & natural gas,4,networks
@@ -275,3 +280,4 @@ year,category,value,unit
 2023,Oil & natural gas,84,networks
 2024,Oil & natural gas,84,networks
 2025,Oil & natural gas,84,networks
+2026,Oil & natural gas,84,networks

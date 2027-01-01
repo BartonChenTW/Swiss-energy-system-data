@@ -1,21 +1,21 @@
 {
   "dataset": "buildings/luzern_geak_envelope_class",
   "processor": "pipeline.process.lu_geak",
-  "generated": "2026-10-19T17:06:20+00:00",
-  "rows": 49,
+  "generated": "2027-01-01T13:31:20+00:00",
+  "rows": 56,
   "years": [
     2019,
-    2025
+    2026
   ],
   "inputs": [
     {
       "file": "data/raw/lu_geak/geak_luzern.json",
       "url": "https://public.geo.lu.ch/ogd/rest/services/managed/GEAKPUBX_DS_V2_MP/MapServer/56/query?where=1%3D1&outFields=GEAK_NR,EGID,BEW_HUELLE,BEW_GESAMT,BEW_EMISS,GEB_KAT,GEAK_TYP,DATEOFCREA&returnGeometry=false&f=json",
-      "retrieved": "2026-10-19T17:05:29+00:00",
+      "retrieved": "2027-01-01T13:30:28+00:00",
       "last_modified": null,
       "sha256": "36c89fed598f6aa1939609a2f1145883535c116f5a2c77742a84bc52c387c33e",
       "bytes": 885087
     }
   ],
-  "notes": "3,395 certificates for existing buildings; 1,748 new-building certificates excluded."
+  "notes": "3,720 certificates for existing buildings; 1,748 new-building certificates excluded."
 }

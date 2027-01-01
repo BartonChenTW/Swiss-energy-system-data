@@ -1,17 +1,17 @@
 {
   "dataset": "supply/gas_storage_sites",
   "processor": "pipeline.process.gie_agsi_facilities",
-  "generated": "2026-12-24T21:22:47+00:00",
+  "generated": "2027-01-01T13:31:19+00:00",
   "rows": 60,
   "years": [
-    2026,
-    2026
+    2027,
+    2027
   ],
   "inputs": [
     {
       "file": "data/raw/gie_agsi_facilities/agsi_facilities.json",
       "url": "https://agsi.gie.eu/api/about?show=listing",
-      "retrieved": "2026-12-24T21:22:37+00:00",
+      "retrieved": "2027-01-01T13:31:06+00:00",
       "last_modified": null,
       "sha256": "e9f3741cf3109ee730afb11a9efc3983f21bbd66dc1dbb808c0d782d29bb7bd2",
       "bytes": 53977
