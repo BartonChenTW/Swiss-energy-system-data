@@ -1,21 +1,21 @@
 {
   "dataset": "electricity/reservoir_storage",
   "processor": "pipeline.process.bfe_reservoirs",
-  "generated": "2026-12-24T21:22:44+00:00",
-  "rows": 5632,
+  "generated": "2027-01-01T13:31:14+00:00",
+  "rows": 5636,
   "periods": [
     "2000-01-03",
-    "2026-12-21"
+    "2026-12-28"
   ],
   "inputs": [
     {
       "file": "data/raw/bfe_reservoirs/ogd17_fuellungsgrad_speicherseen.csv",
       "url": "https://www.bfe-ogd.ch/ogd17/ogd17_fuellungsgrad_speicherseen.csv",
-      "retrieved": "2026-12-24T21:22:13+00:00",
-      "last_modified": "Tue, 22 Dec 2026 13:37:31 GMT",
-      "sha256": "4c52c016df0537d55412b927ba48e6aebff4cdff94742d78a9bc0c7dc73007a5",
-      "bytes": 84712
+      "retrieved": "2027-01-01T13:30:35+00:00",
+      "last_modified": "Tue, 29 Dec 2026 20:34:03 GMT",
+      "sha256": "b9156cf15555ace56ce187c5fc2575a52aaa3f0ab4919c5b84587011242a62c7",
+      "bytes": 84771
     }
   ],
-  "notes": "Week of 21 Dec 2026: 4.10 TWh stored, 46% of 8.89 TWh capacity."
+  "notes": "Week of 28 Dec 2026: 4.08 TWh stored, 46% of 8.89 TWh capacity."
 }

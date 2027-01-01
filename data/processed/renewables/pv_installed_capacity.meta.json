@@ -1,17 +1,17 @@
 {
   "dataset": "renewables/pv_installed_capacity",
   "processor": "pipeline.process.bfe_production_plants",
-  "generated": "2026-12-01T23:28:54+00:00",
-  "rows": 21,
+  "generated": "2027-01-01T13:31:11+00:00",
+  "rows": 22,
   "years": [
     2005,
-    2025
+    2026
   ],
   "inputs": [
     {
       "file": "data/raw/bfe_production_plants/ch.bfe.elektrizitaetsproduktionsanlagen.zip",
       "url": "https://data.geo.admin.ch/ch.bfe.elektrizitaetsproduktionsanlagen/csv/2056/ch.bfe.elektrizitaetsproduktionsanlagen.zip",
-      "retrieved": "2026-12-01T23:27:14+00:00",
+      "retrieved": "2027-01-01T13:24:41+00:00",
       "last_modified": "Thu, 12 Nov 2026 16:25:05 GMT",
       "sha256": "00132bd0ee0f4ce90a4961032f9d2a42245dd01f62570f728a60dfc573fbcc5f",
       "bytes": 19480133

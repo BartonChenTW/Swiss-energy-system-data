@@ -1,7 +1,7 @@
 {
   "dataset": "electricity/winter_balance",
   "processor": "pipeline.process.bfe_swissgrid_production",
-  "generated": "2026-12-24T21:22:44+00:00",
+  "generated": "2027-01-01T13:31:14+00:00",
   "rows": 18,
   "years": [
     2018,
@@ -11,16 +11,16 @@
     {
       "file": "data/raw/bfe_swissgrid_production/ogd104_stromproduktion_swissgrid.csv",
       "url": "https://www.bfe-ogd.ch/ogd104_stromproduktion_swissgrid.csv",
-      "retrieved": "2026-12-24T21:22:08+00:00",
-      "last_modified": "Thu, 24 Dec 2026 09:00:18 GMT",
-      "sha256": "a7443681393c741580d6a6ced381b4320f9a106a088dc51f2093683d2d8e9e8a",
-      "bytes": 692514
+      "retrieved": "2027-01-01T13:30:31+00:00",
+      "last_modified": "Fri, 01 Jan 2027 09:00:18 GMT",
+      "sha256": "d9be1972f5db587b5e9810ab51a524c1347fe1a6b15ab76cd79814cf118bdac4",
+      "bytes": 693780
     },
     {
       "file": "data/raw/bfe_swissgrid_consumption/ogd103_stromverbrauch_swissgrid_lv_und_endv.csv",
       "url": "https://www.bfe-ogd.ch/ogd103_stromverbrauch_swissgrid_lv_und_endv.csv",
-      "retrieved": "2026-12-24T21:22:08+00:00",
-      "last_modified": "Thu, 24 Dec 2026 09:00:19 GMT",
+      "retrieved": "2027-01-01T13:30:31+00:00",
+      "last_modified": "Fri, 01 Jan 2027 09:00:18 GMT",
       "sha256": "847d3d5fdaa3ee76c255a7289bfc67d216dfde505df11452ed68850c581e5a2a",
       "bytes": 68843
     }
